@@ -2051,11 +2051,11 @@ namespace AdvancedSolarBattery
 
     // 2026-12-12 고급 유리: 보는 방향에 따라 가장자리만 빛나는 테두리(프레넬). 정점 색을 매 프레임 계산
 
-    // 2026-12-12 자동 업데이트(RMF와 같은 방식): extras/solar-battery/version.txt 를 읽어 더 새 버전이면 그 버전 릴리스(rmb-v<버전>)의 rmod를 받아 교체
+    // 2026-12-12 자동 업데이트(RMF와 같은 방식): version.txt 를 읽어 더 새 버전이면 그 버전 릴리스(v<버전>)의 rmod를 받아 교체. 0.2.2부터 이 레포(raft-more-batteries) 주소를 봄(0.2.1까지는 raft-more-foods 레포의 extras/solar-battery 주소)
     public static class AsbAutoUpdate
     {
-        public const string VersionUrl = "https://raw.githubusercontent.com/ge-onu/raft-more-foods/main/extras/solar-battery/version.txt";
-        public static string FileUrlFor(string version) { return "https://github.com/ge-onu/raft-more-foods/releases/download/rmb-v" + version + "/AdvancedSolarBattery.rmod"; }
+        public const string VersionUrl = "https://raw.githubusercontent.com/ge-onu/raft-more-batteries/main/version.txt";
+        public static string FileUrlFor(string version) { return "https://github.com/ge-onu/raft-more-batteries/releases/download/v" + version + "/AdvancedSolarBattery.rmod"; }
         public static string Status = "";
         static bool Newer(string local, string remote) { try { return new Version(remote.Trim()) > new Version(local.Trim()); } catch { return false; } }
         static HNotification Notify(string text, bool spinning = false, int close = 12)

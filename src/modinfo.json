@@ -11,5 +11,5 @@
   "requiredByAllPlayers": true,
   "isModPermanent": false,
   "excludedFiles": [],
-  "updateUrl": "https://raw.githubusercontent.com/ge-onu/raft-more-foods/main/extras/solar-battery/version.txt"
+  "updateUrl": "https://raw.githubusercontent.com/ge-onu/raft-more-batteries/main/version.txt"
 }
