@@ -12,9 +12,9 @@
 
 *무한 동력 배터리를 Raft More Foods의 전기 냄비에 꽂은 모습*
 
-> 상태: 공개 버전 **0.2.1**. 두 배터리와 에너지원 모두 게임에서 확인했습니다. 게임 언어가 한국어면 한국어로, 그 밖의 언어면 영어로 나옵니다.
+> 상태: 공개 버전 **0.2.2**. 두 배터리와 에너지원 모두 게임에서 확인했습니다. 게임 언어가 한국어면 한국어로, 그 밖의 언어면 영어로 나옵니다.
 >
-> 이 모드는 원래 [Raft More Foods 레포](https://github.com/ge-onu/raft-more-foods)의 `extras/solar-battery` 폴더에 있었고, 2026-12-15에 이 레포로 옮겼습니다. 이미 설치한 0.2.1도 그대로 자동 업데이트됩니다. 다음 버전(0.2.2)은 자동 업데이트 주소를 이 레포로 바꾸는 버전으로 준비 중입니다.
+> 이 모드는 원래 [Raft More Foods 레포](https://github.com/ge-onu/raft-more-foods)의 `extras/solar-battery` 폴더에 있었고, 2026-12-15에 이 레포로 옮겼습니다. 이미 설치한 0.2.1도 게임을 켜면 0.2.2로 자동 업데이트되고, 그다음부터는 이 레포 주소를 봅니다.
 
 ## 추가되는 것
 
@@ -44,7 +44,7 @@
 - 게임을 켜면 GitHub에 올라온 최신 버전을 확인합니다.
 - 새 버전이 있으면 오른쪽 아래에 받는 중 알림(진행률 %)이 뜨고, `mods` 폴더의 모드 파일을 새 버전으로 바꿉니다.
 - 새 버전은 **게임을 껐다 다시 켜야 적용**됩니다. 함께 하는 사람도 다시 켜야 버전이 맞습니다.
-- 0.2.1까지는 Raft More Foods 레포 주소를 보고, 다음 버전부터는 이 레포 주소를 봅니다.
+- 0.2.1까지는 Raft More Foods 레포 주소를 보고, 0.2.2부터는 이 레포 주소를 봅니다.
 
 ## 폴더
 
@@ -68,7 +68,7 @@ A battery mod for **Raft** (Steam) that takes the worry out of recharging. It ad
 
 It is separate from [Raft More Foods](https://github.com/ge-onu/raft-more-foods), a cooking mod by the same author; you can install either one on its own. Together, you can plug these batteries into the Raft More Foods electric cooking pot (pictured above).
 
-> **Status:** release **0.2.1**. This mod used to live in the `extras/solar-battery` folder of the Raft More Foods repository and moved here on 2026-12-15. Existing 0.2.1 installs keep updating automatically. The next version (0.2.2), which switches the update address to this repository, is in preparation.
+> **Status:** release **0.2.2**. This mod used to live in the `extras/solar-battery` folder of the Raft More Foods repository and moved here on 2026-12-15. Existing 0.2.1 installs update to 0.2.2 automatically and follow this repository from then on.
 
 | Item | What it does | Recipe |
 |---|---|---|
