@@ -54,8 +54,8 @@
 
 ## 만든 방식
 
-- **기획:** 아이템, 수치, 얻는 방법은 이건우([@ge-onu](https://github.com/ge-onu))가 정했습니다.
-- **코드와 그림:** Aside(AI 에이전트, Anthropic Claude 모델)가 코드를 쓰고 소개 그림을 찍었습니다. 아이콘과 3D 모델도 AI 생성 도구로 만들었습니다. 게임 안 확인은 이건우가 직접 플레이한 것과 Aside가 시험 명령으로 자동 확인한 것이 섞여 있습니다.
+- **기획:** 아이템, 수치, 얻는 방법은 [@ge-onu](https://github.com/ge-onu)가 정했습니다.
+- **코드와 그림:** Aside(AI 에이전트, Anthropic Claude 모델)가 코드를 쓰고 소개 그림을 찍었습니다. 아이콘과 3D 모델도 AI 생성 도구로 만들었습니다. 게임 안 확인은 [@ge-onu](https://github.com/ge-onu)가 직접 플레이한 것과 Aside가 시험 명령으로 자동 확인한 것이 섞여 있습니다.
 - 게임 원본 코드와 원본 이미지는 이 레포에 넣지 않습니다.
 
 Raft는 Redbeet Interactive의 게임입니다. 이 모드는 공식 모드가 아닙니다. 라이선스: MIT.
