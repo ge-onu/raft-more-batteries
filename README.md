@@ -31,9 +31,11 @@
 
 ## 설치
 
-1. [RaftModding](https://www.raftmodding.com/loader)에서 RML 런처를 받아 한 번 실행합니다.
-2. [Releases](https://github.com/ge-onu/raft-more-batteries/releases/latest)에서 `AdvancedSolarBattery.rmod`를 받아 Raft 설치 폴더의 `mods` 폴더에 넣습니다.
-3. 런처의 Play로 게임을 켭니다.
+1. [RaftModding](https://www.raftmodding.com/loader)에서 RML 런처(`RMLLauncher.exe`)를 받아 실행합니다. 약관에 동의하면 필요한 파일을 알아서 받으니 끝날 때까지 기다립니다.
+2. [`AdvancedSolarBattery.rmod` 바로 받기](https://github.com/ge-onu/raft-more-batteries/releases/latest/download/AdvancedSolarBattery.rmod)를 눌러 모드 파일을 받습니다.
+3. 받은 파일을 Raft 설치 폴더의 `mods` 폴더에 넣습니다. 런처나 게임 안 모드 메뉴의 폴더 아이콘을 누르면 이 폴더가 열립니다. (Steam에서 Raft 오른쪽 클릭 > 관리 > 로컬 파일 보기로도 찾을 수 있습니다.)
+4. **Steam이 아니라 런처의 Play**로 게임을 켭니다. Steam에서 켜면 모드가 불러와지지 않습니다.
+5. 메인 메뉴에 뜬 모드 메뉴(안 보이면 F9)에서 **Mod Manager**를 열고, Raft More Batteries 줄의 플러그 버튼을 눌러 상태를 **RUNNING**으로 바꿉니다. (i) 버튼에서 **Load this mod at startup**에 체크해 두면 다음부터는 켤 때마다 자동으로 켜집니다. 월드를 열기 전에 켜 주세요.
 
 함께 플레이할 때는 **모든 플레이어가 같은 버전을 설치**해야 합니다. 충전은 방장 컴퓨터에서 계산합니다.
 
@@ -79,7 +81,7 @@ It is separate from [Raft More Foods](https://github.com/ge-onu/raft-more-foods)
 - **Solar Battery** fits any slot that takes an Advanced Battery. It stops charging at night and in rain, and still charges under a roof and in snow. Learn it by researching an Advanced Battery at the Research Table.
 - **Infinite Power Battery** is learned at the Research Table once you have researched both an Advanced Battery and a Mysterious Energy Source.
 - **Mysterious Energy Source**: 0.2% chance per fish caught to bring up 2 or 3.
-- **Install**: put `AdvancedSolarBattery.rmod` from the [latest release](https://github.com/ge-onu/raft-more-batteries/releases/latest) into Raft's `mods` folder. Every player needs the same version.
+- **Install**: [download `AdvancedSolarBattery.rmod`](https://github.com/ge-onu/raft-more-batteries/releases/latest/download/AdvancedSolarBattery.rmod) and put it in Raft's `mods` folder (the folder icon in the RML launcher opens it). Start the game with **Play in the RML launcher, not from Steam**, then on the main menu open **Mod Manager** (F9), click the plug button on Raft More Batteries so it says **RUNNING**, and tick **Load this mod at startup** under the (i) button. Every player needs the same version.
 - **Automatic updates**: the mod checks GitHub when the game starts and downloads new versions. Restart the game to apply them.
 - The file is named `AdvancedSolarBattery.rmod` after the mod's old name; item ids (24001 to 24003) never changed, so saves are not affected.
 - In multiplayer, charging is calculated on the host's PC.
