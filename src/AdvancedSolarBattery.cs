@@ -166,7 +166,6 @@ namespace AdvancedSolarBattery
         void StartNow()
         {
             instance = this;
-            try { StartCoroutine(AsbAutoUpdate.Run(version)); } catch (Exception e) { Debug.LogWarning("[ASB] 업데이트 확인 시작 실패: " + e.Message); }
             try { SetupLanguage(); CreateItem(); }
             catch (Exception e) { Debug.LogError("[ASB] 아이템 만들기 실패: " + e); }
             harmony = new Harmony("com.geonu.advancedsolarbattery");
@@ -186,7 +185,6 @@ namespace AdvancedSolarBattery
 
         public void OnModUnload()
         {
-            AsbAutoUpdate.CloseBusy();
             harmony?.UnpatchAll(harmony.Id);
             if (language != null) LocalizationManager.Sources.Remove(language);
             ItemManager.GetAllItems().RemoveAll(x => x != null && (x.UniqueIndex == ItemIndex || x.UniqueIndex == InfIndex || x.UniqueIndex == EnergyIndex));
@@ -2051,59 +2049,6 @@ namespace AdvancedSolarBattery
 
     // 2026-12-12 고급 유리: 보는 방향에 따라 가장자리만 빛나는 테두리(프레넬). 정점 색을 매 프레임 계산
 
-    // 2026-12-12 자동 업데이트(RMF와 같은 방식): version.txt 를 읽어 더 새 버전이면 그 버전 릴리스(v<버전>)의 rmod를 받아 교체. 0.2.2부터 이 레포(raft-more-batteries) 주소를 봄(0.2.1까지는 raft-more-foods 레포의 extras/solar-battery 주소)
-    public static class AsbAutoUpdate
-    {
-        public const string VersionUrl = "https://raw.githubusercontent.com/ge-onu/raft-more-batteries/main/version.txt";
-        public static string FileUrlFor(string version) { return "https://github.com/ge-onu/raft-more-batteries/releases/download/v" + version + "/AdvancedSolarBattery.rmod"; }
-        public static string Status = "";
-        static bool Newer(string local, string remote) { try { return new Version(remote.Trim()) > new Version(local.Trim()); } catch { return false; } }
-        static HNotification Notify(string text, bool spinning = false, int close = 12)
-        {
-            HNotification n = null;
-            try { if (HNotify.instance != null) n = HNotify.instance.AddNotification(spinning ? HNotify.NotificationType.spinning : HNotify.NotificationType.normal, text, close); } catch { }
-            Debug.Log("[ASB] " + text); return n;
-        }
-        static HNotification Busy;
-        public static void CloseBusy() { try { if (Busy != null) Busy.Close(); } catch { } Busy = null; }
-        public static System.Collections.IEnumerator Run(string localVersion)
-        {
-            yield return new WaitForSecondsRealtime(6f);
-            string remote = null;
-            using (var req = UnityEngine.Networking.UnityWebRequest.Get(VersionUrl + "?t=" + DateTime.UtcNow.Ticks))
-            {
-                req.timeout = 15; yield return req.SendWebRequest();
-                if (req.result != UnityEngine.Networking.UnityWebRequest.Result.Success) { Status = "확인 실패: " + req.error; Debug.LogWarning("[ASB] 업데이트 확인 실패: " + req.error); yield break; }
-                remote = req.downloadHandler.text.Trim();
-            }
-            if (!Newer(localVersion, remote)) { Status = "최신 버전 (" + localVersion + ")"; Debug.Log("[ASB] 업데이트 확인: 최신 버전 " + localVersion + " (서버 " + remote + ")"); yield break; }
-            string busyText = Main.Lang("Raft More Batteries 새 버전 " + remote + " 받는 중", "Raft More Batteries: downloading " + remote);
-            Busy = Notify(busyText + "...", true, 900);
-            var mods = HLib.path_modsFolder; var tmp = System.IO.Path.Combine(mods, "AdvancedSolarBattery.rmod.download");
-            using (var req = new UnityEngine.Networking.UnityWebRequest(FileUrlFor(remote), "GET"))
-            {
-                req.downloadHandler = new UnityEngine.Networking.DownloadHandlerFile(tmp) { removeFileOnAbort = true }; req.timeout = 600;
-                var op = req.SendWebRequest();
-                while (!op.isDone) { try { if (Busy != null) Busy.SetText(busyText + " " + (int)(req.downloadProgress * 100f) + "%"); } catch { } yield return new WaitForSecondsRealtime(0.5f); }
-                if (req.result != UnityEngine.Networking.UnityWebRequest.Result.Success) { CloseBusy(); Status = "받기 실패: " + req.error; Debug.LogWarning("[ASB] 새 버전 받기 실패: " + req.error); Notify(Main.Lang("배터리 모드 업데이트 받기 실패", "Battery mod update download failed")); Notify(Main.Lang("다음에 켤 때 다시 시도해요", "Will retry next launch")); yield break; }
-            }
-            CloseBusy();
-            try
-            {
-                var info = new System.IO.FileInfo(tmp); bool ok = info.Exists && info.Length > 300000;
-                if (ok) using (var fsr = System.IO.File.OpenRead(tmp)) { ok = fsr.ReadByte() == 'P' && fsr.ReadByte() == 'K'; }
-                if (!ok) { System.IO.File.Delete(tmp); throw new Exception("받은 파일이 올바르지 않아요"); }
-                var target = System.IO.Directory.GetFiles(mods, "*.rmod").FirstOrDefault(p => System.IO.Path.GetFileName(p).ToLowerInvariant().Contains("advancedsolarbattery")) ?? System.IO.Path.Combine(mods, "AdvancedSolarBattery.rmod");
-                System.IO.File.Copy(tmp, target, true); System.IO.File.Delete(tmp);
-                Status = "새 버전 " + remote + " 받음";
-                Notify(Main.Lang("배터리 모드 " + remote + " 받음", "Battery mod " + remote + " downloaded"), false, 30);
-                Notify(Main.Lang("게임을 다시 켜면 적용돼요", "Restart the game to apply"), false, 30);
-                Notify(Main.Lang("같이 하는 사람도 다시 켜야 해요", "Co-op partners must restart too"), false, 30);
-            }
-            catch (Exception e) { Status = "바꾸기 실패: " + e.Message; Debug.LogWarning("[ASB] 새 버전으로 바꾸지 못함: " + e.Message); Notify(Main.Lang("배터리 모드 업데이트 설치 실패", "Battery mod update install failed"), false, 15); }
-        }
-    }
-
     public class AsbFresnel : MonoBehaviour
     {
         public static float FresK = 0.6f, FresP = 4f, FresMin = 0f, FresCol = 1f, FresMax = 0.6f; public bool maskOnly;
@@ -2849,12 +2794,6 @@ namespace AdvancedSolarBattery
                                 if (hr != null) log.AppendLine("HOLDER " + Main.Silhouette(b.transform, hr.gameObject, new[] { 0.3f, 0.6f, 1f }, out rr));
                                 break;
                             }
-                        case "update":
-                            {
-                                // update [가짜 현재 버전] : 자동 업데이트 확인을 지금 돌림(기본 0.0.1이면 새 버전을 받아 봄)
-                                Main.instance.StartCoroutine(AsbAutoUpdate.Run(a.Length > 1 ? a[1] : "0.0.1")); log.AppendLine("UPDATE 시작, 이전 상태 " + AsbAutoUpdate.Status); break;
-                            }
-                        case "updatestatus": log.AppendLine("UPDATE " + AsbAutoUpdate.Status); break;
                         case "bounds":
                             {
                                 foreach (var tr in Resources.FindObjectsOfTypeAll<Transform>().Where(x => (x.name == Main.ItemName || x.name.StartsWith("Battery_Advanced")) && x.gameObject.scene.IsValid()))
