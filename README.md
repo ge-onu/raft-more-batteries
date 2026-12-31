@@ -12,7 +12,7 @@ It is separate from [Raft More Foods](https://github.com/ge-onu/raft-more-foods)
 
 *An Infinite Power Battery plugged into the Raft More Foods electric cooking pot*
 
-> **Status:** release **1.0.1**. Both batteries and the energy source have been checked in game. Item names and descriptions are in Korean when the game language is Korean, and in English for every other language.
+> **Status:** release **1.0.2**. Both batteries and the energy source have been checked in game. Item names and descriptions are in Korean when the game language is Korean, and in English for every other language.
 >
 > This mod used to live in the `extras/solar-battery` folder of the [Raft More Foods repository](https://github.com/ge-onu/raft-more-foods) and moved here on 2026-12-15.
 

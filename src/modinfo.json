@@ -3,7 +3,7 @@
   "slug": "advanced-solar-battery",
   "author": "ge-onu",
   "description": "A Solar Battery that charges itself in daylight and an Infinite Power Battery that never runs down.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "MIT",
   "icon": "icon.png",
   "banner": "banner.jpg",
@@ -11,5 +11,5 @@
   "requiredByAllPlayers": true,
   "isModPermanent": false,
   "excludedFiles": [],
-  "updateUrl": "https://raw.githubusercontent.com/ge-onu/raft-more-batteries/main/version.txt"
+  "updateUrl": "https://raftmodding.com/api/v1/mods/advanced-solar-battery/version.txt"
 }
